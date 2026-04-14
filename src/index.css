@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-navy: #0A1F44;
+  --color-navy-light: #0f2b5a;
+  --color-gold: #D4A017;
+  --color-gold-hover: #B88A14;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans text-white bg-navy antialiased;
+    background: radial-gradient(circle at top right, var(--color-navy-light), var(--color-navy));
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply py-16 px-6 md:px-12 lg:px-16;
+  }
+  
+  .btn-gold {
+    @apply bg-gold text-navy px-6 py-3 rounded-[2px] font-bold text-xs uppercase tracking-wider transition-all duration-300 hover:bg-gold-hover hover:shadow-[0_0_15px_rgba(212,160,23,0.4)] active:scale-95;
+  }
+  
+  .btn-outline {
+    @apply border border-gold text-gold px-6 py-3 rounded-[2px] font-bold text-xs uppercase tracking-wider transition-all duration-300 hover:bg-gold hover:text-navy active:scale-95;
+  }
+
+  .geometric-card {
+    @apply bg-white/5 border border-white/10 p-6 rounded-[2px] transition-all duration-300;
+  }
+
+  .accent-border {
+    @apply border-l-4 border-gold;
+  }
+
+  .input-field {
+    @apply w-full bg-white text-navy px-4 py-2 rounded-[2px] border border-gray-200 text-sm outline-none focus:border-gold transition-all;
+  }
+}
